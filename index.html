@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="d1">
+        <div class="d2">
+            <div class="d3">
+                <div class="d31"></div>
+            </div>
+            <h4 id="date">Wed 26 Nov</h4>
+            <h1 id="time">15:55</h1>
+            <div class="d4"></div>
+        </div>
+    </div>
+
+    <script>
+    function updateDateTime() {
+        const now = new Date();
+
+        // Format day name
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const dayName = days[now.getDay()];
+
+        // Format date
+        const day = now.getDate();
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const monthName = months[now.getMonth()];
+
+        // Format time
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+
+        document.getElementById("date").textContent = `${dayName} ${day} ${monthName}`;
+        document.getElementById("time").textContent = `${hours}:${minutes}`;
+    }
+
+    // Update every second
+    setInterval(updateDateTime, 1000);
+
+    // Run immediately
+    updateDateTime();
+</script>
+
+
+</body>
+</html>
